@@ -1,0 +1,553 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Plataforma de Empleabilidad y Desarrollo Profesional</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de Navegación Responsiva (Superior en escritorio, Inferior en móvil) -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Conecta Empleo</span>
+      </div>
+      <ul class="nav-list" role="menubar">
+        <li role="none">
+          <button type="button" class="nav-link active" data-target="inicio" role="menuitem" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>Inicio</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-link" data-target="primer-empleo" role="menuitem">
+            <span class="nav-icon" aria-hidden="true">🎓</span>
+            <span>Primer empleo</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-link" data-target="crecimiento" role="menuitem">
+            <span class="nav-icon" aria-hidden="true">📈</span>
+            <span>Crecimiento</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-link" data-target="reconversion" role="menuitem">
+            <span class="nav-icon" aria-hidden="true">🔄</span>
+            <span>Reconversión</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-link" data-target="perfil" role="menuitem">
+            <span class="nav-icon" aria-hidden="true">👤</span>
+            <span>Perfil</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Región de notificaciones accesible -->
+  <div id="toast-region" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="container">
+    <!-- ==================== MÓDULO: INICIO ==================== -->
+    <section id="view-inicio" class="module-view active" aria-labelledby="title-inicio">
+      <header class="module-header">
+        <span class="badge-context">Plataforma centrada en el usuario</span>
+        <h1 id="title-inicio">Impulsa tu trayectoria profesional con autonomía</h1>
+        <p class="subtitle">Selecciona la etapa que mejor describe tu situación actual. Tus datos de perfil se reutilizan para verificar requisitos y personalizar sugerencias bajo tu control.</p>
+      </header>
+
+      <div class="grid-3">
+        <article class="card home-card">
+          <div class="card-tag">Etapa S1</div>
+          <h2>Estudiantes y recién egresados</h2>
+          <p>Encuentra tus primeras oportunidades laborales, guarda vacantes con recordatorios y haz seguimiento transparente a tus postulaciones.</p>
+          <ul class="feature-list">
+            <li>Filtros por carrera, modalidad y nivel inicial</li>
+            <li>Control contra postulaciones vencidas o duplicadas</li>
+            <li>Asistente IA explicable según tu formación</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-full" data-nav="primer-empleo">Explorar Primer empleo</button>
+        </article>
+
+        <article class="card home-card">
+          <div class="card-tag">Etapa S2</div>
+          <h2>Profesionales con experiencia</h2>
+          <p>Evalúa condiciones salariales, compara beneficios lado a lado y verifica qué requisitos cumples antes de postular.</p>
+          <ul class="feature-list">
+            <li>Tabla comparativa de salario, ubicación y crecimiento</li>
+            <li>Auditoría automática frente a tu perfil profesional</li>
+            <li>Recomendaciones ajustables por rango salarial</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-full" data-nav="crecimiento">Explorar Crecimiento</button>
+        </article>
+
+        <article class="card home-card">
+          <div class="card-tag">Etapa S3</div>
+          <h2>Reconversión profesional</h2>
+          <p>Identifica sectores compatibles con tus habilidades actuales, detecta brechas y construye tu propio plan formativo paso a paso.</p>
+          <ul class="feature-list">
+            <li>Gestión editable de habilidades y brechas por sector</li>
+            <li>Cursos, certificaciones y mentorías focalizadas</li>
+            <li>Ruta de aprendizaje personalizable</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-full" data-nav="reconversion">Explorar Reconversión</button>
+        </article>
+      </div>
+
+      <section class="card status-banner" aria-label="Resumen de estado activo">
+        <div>
+          <strong>Perfil activo cargado:</strong> <span id="home-profile-summary">Cargando...</span>
+        </div>
+        <button type="button" class="btn btn-outline" data-nav="perfil">Revisar o editar mi perfil</button>
+      </section>
+    </section>
+
+    <!-- ==================== MÓDULO S1: PRIMER EMPLEO ==================== -->
+    <section id="view-primer-empleo" class="module-view" aria-labelledby="title-s1" hidden>
+      <header class="module-header">
+        <span class="badge-context">S1 · Estudiantes y recién egresados</span>
+        <h1 id="title-s1">Primer empleo y gestión de postulaciones</h1>
+        <p class="subtitle">Filtra vacantes acordes a tu carrera, guarda oportunidades con recordatorios y postula con autorización previa.</p>
+      </header>
+
+      <!-- Buscador y filtros -->
+      <section class="card filter-bar" aria-label="Filtros de primer empleo">
+        <div class="filter-grid-4">
+          <div class="form-group">
+            <label for="s1-search">Buscar puesto o empresa</label>
+            <input type="search" id="s1-search" placeholder="Ej. Practicante, Analista, UX...">
+          </div>
+          <div class="form-group">
+            <label for="s1-career">Carrera</label>
+            <select id="s1-career">
+              <option value="todas">Todas las carreras</option>
+              <option value="Sistemas e Informática">Sistemas e Informática</option>
+              <option value="Diseño y UX">Diseño y UX</option>
+              <option value="Administración y Negocios">Administración y Negocios</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s1-modality">Modalidad</label>
+            <select id="s1-modality">
+              <option value="todas">Todas</option>
+              <option value="Remoto">Remoto</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s1-exp">Experiencia</label>
+            <select id="s1-exp">
+              <option value="todas">Cualquier nivel inicial</option>
+              <option value="Sin experiencia">Sin experiencia</option>
+              <option value="Prácticas preprofesionales">Prácticas preprofesionales</option>
+              <option value="Hasta 1 año">Hasta 1 año</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <span id="s1-results-count" class="status-text" aria-live="polite">Mostrando vacantes</span>
+          <button type="button" id="s1-reset-filters" class="btn btn-text">Limpiar filtros</button>
+        </div>
+      </section>
+
+      <!-- Dos tarjetas de empleos (paginadas/filtrables de a 2 según diseño) -->
+      <section aria-label="Resultados de ofertas de primer empleo">
+        <div class="section-toolbar">
+          <h2>Oportunidades disponibles</h2>
+          <div class="pagination-controls" id="s1-pagination"></div>
+        </div>
+        <div id="s1-jobs-grid" class="grid-2"></div>
+      </section>
+
+      <!-- Dos paneles de guardados y postulaciones -->
+      <section class="grid-2 panels-section" aria-label="Seguimiento de oportunidades">
+        <article class="card panel-card">
+          <div class="panel-header">
+            <h2>Oportunidades guardadas (<span id="s1-saved-count">0</span>)</h2>
+            <span class="hint-text">Con recordatorio</span>
+          </div>
+          <div id="s1-saved-list" class="panel-body"></div>
+        </article>
+
+        <article class="card panel-card">
+          <div class="panel-header">
+            <h2>Mis postulaciones (<span id="s1-applied-count">0</span>)</h2>
+            <span class="hint-text">Estado en tiempo real</span>
+          </div>
+          <div id="s1-applied-list" class="panel-body"></div>
+        </article>
+      </section>
+
+      <!-- Módulo IA S1 -->
+      <section class="card ai-module" id="ai-box-s1" aria-labelledby="ai-title-s1">
+        <div class="ai-header">
+          <div>
+            <span class="ai-badge">Asistente IA Transparente</span>
+            <h2 id="ai-title-s1">Recomendaciones según formación e intereses</h2>
+          </div>
+          <label class="toggle-manual">
+            <input type="checkbox" id="s1-ai-manual">
+            <span>Modo manual (ocultar sugerencias)</span>
+          </label>
+        </div>
+
+        <div id="s1-ai-content" class="ai-body">
+          <form id="s1-ai-criteria-form" class="ai-criteria">
+            <div class="form-group">
+              <label for="s1-ai-formation">Formación considerada</label>
+              <input type="text" id="s1-ai-formation" required>
+            </div>
+            <div class="form-group">
+              <label for="s1-ai-interests">Intereses clave (separados por coma)</label>
+              <input type="text" id="s1-ai-interests" required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Recalcular sugerencia</button>
+          </form>
+
+          <div id="s1-ai-recommendation" class="ai-result-box"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== MÓDULO S2: CRECIMIENTO ==================== -->
+    <section id="view-crecimiento" class="module-view" aria-labelledby="title-s2" hidden>
+      <header class="module-header">
+        <span class="badge-context">S2 · Profesionales con experiencia</span>
+        <h1 id="title-s2">Crecimiento profesional y evaluación laboral</h1>
+        <p class="subtitle">Compara condiciones integrales entre vacantes y audita la compatibilidad frente a tu perfil técnico.</p>
+      </header>
+
+      <!-- Buscador y filtros de salario, modalidad y experiencia -->
+      <section class="card filter-bar" aria-label="Filtros de crecimiento profesional">
+        <div class="filter-grid-4">
+          <div class="form-group">
+            <label for="s2-search">Buscar rol o especialidad</label>
+            <input type="search" id="s2-search" placeholder="Ej. Arquitecto, Líder, Senior...">
+          </div>
+          <div class="form-group">
+            <label for="s2-salary">Salario mínimo mensual (USD)</label>
+            <select id="s2-salary">
+              <option value="0">Cualquier salario</option>
+              <option value="2000">Desde $2,000</option>
+              <option value="3000">Desde $3,000</option>
+              <option value="4000">Desde $4,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s2-modality">Modalidad</label>
+            <select id="s2-modality">
+              <option value="todas">Todas</option>
+              <option value="Remoto">Remoto</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s2-exp">Experiencia requerida</label>
+            <select id="s2-exp">
+              <option value="todas">Toda experiencia</option>
+              <option value="2-3 años">2-3 años</option>
+              <option value="3-5 años">3-5 años</option>
+              <option value="5+ años">5+ años</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <span id="s2-results-count" class="status-text" aria-live="polite">Mostrando oportunidades</span>
+          <button type="button" id="s2-reset-filters" class="btn btn-text">Limpiar filtros</button>
+        </div>
+      </section>
+
+      <!-- Dos tarjetas de empleos con opción de comparar -->
+      <section aria-label="Vacantes de crecimiento">
+        <div class="section-toolbar">
+          <h2>Oportunidades seleccionables</h2>
+          <div class="pagination-controls" id="s2-pagination"></div>
+        </div>
+        <div id="s2-jobs-grid" class="grid-2"></div>
+      </section>
+
+      <!-- Tabla comparativa -->
+      <section class="card table-section" aria-labelledby="s2-compare-title">
+        <div class="panel-header">
+          <h2 id="s2-compare-title">Tabla comparativa de condiciones laborales</h2>
+          <button type="button" id="s2-clear-compare" class="btn btn-text">Restablecer selección</button>
+        </div>
+        <div class="table-responsive">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col" id="comp-col-1">Opción A</th>
+                <th scope="col" id="comp-col-2">Opción B</th>
+              </tr>
+            </thead>
+            <tbody id="s2-compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Verificación de requisitos -->
+      <section class="card verification-section" aria-labelledby="s2-verify-title">
+        <div class="panel-header">
+          <h2 id="s2-verify-title">Verificación de requisitos contra tu Perfil</h2>
+          <div class="form-group inline-select">
+            <label for="s2-verify-select">Vacante a evaluar:</label>
+            <select id="s2-verify-select"></select>
+          </div>
+        </div>
+        <div id="s2-verify-output" class="verify-box"></div>
+      </section>
+
+      <!-- Módulo IA S2 -->
+      <section class="card ai-module" id="ai-box-s2" aria-labelledby="ai-title-s2">
+        <div class="ai-header">
+          <div>
+            <span class="ai-badge">Asistente IA Transparente</span>
+            <h2 id="ai-title-s2">Recomendaciones según experiencia, salario y modalidad</h2>
+          </div>
+          <label class="toggle-manual">
+            <input type="checkbox" id="s2-ai-manual">
+            <span>Modo manual (ocultar sugerencias)</span>
+          </label>
+        </div>
+
+        <div id="s2-ai-content" class="ai-body">
+          <form id="s2-ai-criteria-form" class="ai-criteria grid-3-form">
+            <div class="form-group">
+              <label for="s2-ai-exp">Años de experiencia</label>
+              <input type="number" id="s2-ai-exp" min="0" max="30" required>
+            </div>
+            <div class="form-group">
+              <label for="s2-ai-salary">Expectativa salarial (USD)</label>
+              <input type="number" id="s2-ai-salary" min="500" step="100" required>
+            </div>
+            <div class="form-group">
+              <label for="s2-ai-modality">Modalidad preferida</label>
+              <select id="s2-ai-modality">
+                <option value="Remoto">Remoto</option>
+                <option value="Híbrido">Híbrido</option>
+                <option value="Presencial">Presencial</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-secondary">Actualizar criterios IA</button>
+          </form>
+
+          <div id="s2-ai-recommendation" class="ai-result-box"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== MÓDULO S3: RECONVERSIÓN ==================== -->
+    <section id="view-reconversion" class="module-view" aria-labelledby="title-s3" hidden>
+      <header class="module-header">
+        <span class="badge-context">S3 · Cambio de sector profesional</span>
+        <h1 id="title-s3">Reconversión y desarrollo de competencias</h1>
+        <p class="subtitle">Registra tus habilidades transferibles, analiza qué requiere tu sector objetivo y arma tu plan formativo.</p>
+      </header>
+
+      <!-- Habilidades editables y selector de sector -->
+      <section class="card" aria-label="Habilidades y sector destino">
+        <div class="grid-2-unequal">
+          <div>
+            <h2>Tus habilidades actuales (editables)</h2>
+            <p class="hint-text">Agrega o elimina competencias para recalcular tu compatibilidad al instante.</p>
+            <form id="s3-add-skill-form" class="inline-form">
+              <label for="s3-new-skill" class="sr-only">Nueva habilidad</label>
+              <input type="text" id="s3-new-skill" placeholder="Ej. Python, SQL, Gestión Ágil..." maxlength="35" required>
+              <button type="submit" class="btn btn-secondary">Agregar</button>
+            </form>
+            <div id="s3-skills-chips" class="chips-container" role="list"></div>
+          </div>
+
+          <div class="sector-selector-box">
+            <label for="s3-sector-select"><strong>Sector destino a explorar</strong></label>
+            <select id="s3-sector-select">
+              <option value="Análisis de Datos e IA">Análisis de Datos e IA</option>
+              <option value="Diseño UX/UI y Producto Digital">Diseño UX/UI y Producto Digital</option>
+              <option value="Ciberseguridad y Cloud">Ciberseguridad y Cloud</option>
+            </select>
+            <p id="s3-sector-desc" class="sector-description"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evaluación con barra de progreso y competencias requeridas -->
+      <section class="card" aria-labelledby="s3-eval-title">
+        <div class="panel-header">
+          <h2 id="s3-eval-title">Evaluación de brecha de competencias</h2>
+          <span id="s3-progress-percent" class="progress-badge">0% compatible</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="s3-progress-bar-wrap">
+          <div class="progress-fill" id="s3-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="s3-competencies-list" class="competencies-grid"></div>
+      </section>
+
+      <!-- Tres tarjetas de cursos, certificaciones y mentorías -->
+      <section aria-label="Recursos de capacitación">
+        <h2>Capacitación recomendada para cerrar brechas</h2>
+        <div id="s3-resources-grid" class="grid-3"></div>
+      </section>
+
+      <!-- Plan formativo editable -->
+      <section class="card" aria-labelledby="s3-plan-title">
+        <div class="panel-header">
+          <h2 id="s3-plan-title">Mi plan formativo editable</h2>
+          <span class="hint-text">Organiza tus metas y marca avances</span>
+        </div>
+        <form id="s3-plan-form" class="inline-form">
+          <label for="s3-plan-input" class="sr-only">Agregar meta formativa</label>
+          <input type="text" id="s3-plan-input" placeholder="Añadir actividad manual al plan (ej. Proyecto portafolio SQL)..." required>
+          <select id="s3-plan-type" aria-label="Tipo de actividad">
+            <option value="Curso">Curso</option>
+            <option value="Certificación">Certificación</option>
+            <option value="Mentoría">Mentoría</option>
+            <option value="Práctica">Práctica</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Añadir al plan</button>
+        </form>
+        <ul id="s3-plan-list" class="plan-list"></ul>
+      </section>
+
+      <!-- Módulo IA S3 -->
+      <section class="card ai-module" id="ai-box-s3" aria-labelledby="ai-title-s3">
+        <div class="ai-header">
+          <div>
+            <span class="ai-badge">Asistente IA Transparente</span>
+            <h2 id="ai-title-s3">Sugerencia de sector y ruta formativa</h2>
+          </div>
+          <label class="toggle-manual">
+            <input type="checkbox" id="s3-ai-manual">
+            <span>Modo manual (ocultar sugerencias)</span>
+          </label>
+        </div>
+
+        <div id="s3-ai-content" class="ai-body">
+          <form id="s3-ai-criteria-form" class="ai-criteria">
+            <div class="form-group">
+              <label for="s3-ai-hours">Horas semanales disponibles para estudiar</label>
+              <input type="number" id="s3-ai-hours" min="2" max="40" value="8" required>
+            </div>
+            <div class="form-group">
+              <label for="s3-ai-priority">Prioridad de reconversión</label>
+              <select id="s3-ai-priority">
+                <option value="rapida">Transición rápida (menor brecha)</option>
+                <option value="demanda">Mayor demanda salarial</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-secondary">Recalcular ruta IA</button>
+          </form>
+
+          <div id="s3-ai-recommendation" class="ai-result-box"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== MÓDULO: PERFIL ==================== -->
+    <section id="view-perfil" class="module-view" aria-labelledby="title-perfil" hidden>
+      <header class="module-header">
+        <span class="badge-context">Identidad profesional reutilizable</span>
+        <h1 id="title-perfil">Mi Perfil Profesional</h1>
+        <p class="subtitle">Mantén actualizada tu información. Estos datos alimentan la verificación de requisitos y las recomendaciones de los módulos S1, S2 y S3.</p>
+      </header>
+
+      <form id="profile-form" class="card profile-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="prof-name">Nombre completo</label>
+            <input type="text" id="prof-name" required>
+          </div>
+          <div class="form-group">
+            <label for="prof-career">Carrera o especialidad</label>
+            <select id="prof-career">
+              <option value="Sistemas e Informática">Sistemas e Informática</option>
+              <option value="Diseño y UX">Diseño y UX</option>
+              <option value="Administración y Negocios">Administración y Negocios</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prof-stage">Situación laboral actual</label>
+            <select id="prof-stage">
+              <option value="Estudiante / Recién egresado">Estudiante / Recién egresado</option>
+              <option value="Profesional con experiencia">Profesional con experiencia</option>
+              <option value="En reconversión profesional">En reconversión profesional</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prof-exp">Años de experiencia laboral</label>
+            <input type="number" id="prof-exp" min="0" max="40" required>
+          </div>
+          <div class="form-group">
+            <label for="prof-modality">Modalidad preferida</label>
+            <select id="prof-modality">
+              <option value="Remoto">Remoto</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prof-salary">Expectativa salarial (USD/mes)</label>
+            <input type="number" id="prof-salary" min="300" step="50" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prof-skills">Competencias y herramientas (separadas por coma)</label>
+          <input type="text" id="prof-skills" required>
+        </div>
+
+        <div class="form-group">
+          <label for="prof-interests">Intereses profesionales (separados por coma)</label>
+          <input type="text" id="prof-interests" required>
+        </div>
+
+        <div class="form-actions-end">
+          <button type="button" id="prof-reset-btn" class="btn btn-outline">Restaurar datos de ejemplo</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios en perfil</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal accesible de autorización y confirmación antes de enviar datos -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Confirmar envío de postulación</h2>
+        <button type="button" class="btn-close" id="modal-close-x" aria-label="Cerrar ventana">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-job-info" class="modal-highlight"></p>
+        <div id="modal-profile-preview" class="modal-preview-box"></div>
+        <label class="consent-check">
+          <input type="checkbox" id="modal-auth-check">
+          <span>Autorizo expresamente compartir mis datos de perfil registrados con esta empresa para fines de selección.</span>
+        </label>
+        <p id="modal-error-msg" class="error-text" role="alert" hidden>Debes marcar la casilla de autorización antes de confirmar el envío.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modal-cancel-btn">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="modal-confirm-btn">Autorizar y postular</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo · Plataforma de Empleabilidad e Inclusión Laboral diseñada bajo principios de Interacción Humano-Computador (HCI).</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
